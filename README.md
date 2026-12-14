@@ -2,6 +2,8 @@
 
 A live map and progress tracker for [wayfinder](https://github.com/mattpocock/skills) maps, drawn as a paper-craft tree you can pan, zoom and search.
 
+**[Live demo](https://hilmifuadi.github.io/wayfinder-visual-skill/wayfinder-visual/template.html)** (made-up 100-ticket map)
+
 ![Wayfinder visual: a 100-ticket demo map](docs/preview.jpg)
 
 [Bahasa Indonesia](#bahasa-indonesia) · The page's labels are in Indonesian.
@@ -80,4 +82,4 @@ Peta hidup sekaligus tracker progres untuk peta [wayfinder](https://github.com/m
 
 **Mode file atau artifact?** Mode file (bawaan) cuma menimpa satu file data, jadi bisa dipakai agen apa pun, riwayatnya ikut tersimpan di git, dan halaman yang terbuka ikut berubah tiap 5 detik. Mode artifact memberi link claude.ai yang update seketika, tapi khusus Claude.
 
-Mau lihat dulu? Buka `wayfinder-visual/template.html` di browser, isinya peta contoh 100 tiket (data rekaan).
+Mau lihat dulu? Buka [demo langsungnya](https://hilmifuadi.github.io/wayfinder-visual-skill/wayfinder-visual/template.html), atau buka `wayfinder-visual/template.html` di browser, isinya peta contoh 100 tiket (data rekaan).
