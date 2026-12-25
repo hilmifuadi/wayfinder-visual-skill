@@ -152,7 +152,8 @@ const LANG = {
     fogWord:'fog', fogStill:'{n} still unclear', destStar:'destination ★', startWord:'start!',
     foot:'This map is read from the tracker by /wayfinder-visual sync. The tracker stays the source of truth.',
     pctLab:'decisions settled', langAria:'Switch language', langBtn:'ID',
-    kpiPerWeek:'decisions per week (last 2 weeks)', kpiRemaining:'decisions remaining to destination', kpiEta:'estimated arrival at the same pace (new tickets from fog not counted)', kpiNotYet:'not yet estimable'
+    kpiPerWeek:'decisions per week (last 2 weeks)', kpiRemaining:'decisions remaining to destination', kpiEta:'estimated arrival at the same pace (new tickets from fog not counted)', kpiNotYet:'not yet estimable',
+    hint:'drag · scroll or pinch to zoom · click a ticket to see its route', chartAria:'Chart of decisions resolved per day'
   },
   id: {
     search:'Cari tiket…', views:'Tampilan', all:'Semua', remaining:'Sisa jalan', ready:'Bisa diambil', showAll:'Tampilkan semua',
@@ -172,7 +173,8 @@ const LANG = {
     fogWord:'kabut', fogStill:'{n} hal belum jelas', destStar:'tujuan ★', startWord:'mulai!',
     foot:'Peta ini dibaca dari tracker oleh /wayfinder-visual sync. Tracker tetap sumber utamanya.',
     pctLab:'keputusan beres', langAria:'Ganti bahasa', langBtn:'EN',
-    kpiPerWeek:'keputusan per minggu (2 minggu terakhir)', kpiRemaining:'keputusan tersisa menuju tujuan', kpiEta:'perkiraan tiba kalau ritmenya sama (tiket baru dari fog belum dihitung)', kpiNotYet:'belum bisa dihitung'
+    kpiPerWeek:'keputusan per minggu (2 minggu terakhir)', kpiRemaining:'keputusan tersisa menuju tujuan', kpiEta:'perkiraan tiba kalau ritmenya sama (tiket baru dari fog belum dihitung)', kpiNotYet:'belum bisa dihitung',
+    hint:'seret · scroll atau cubit buat zoom · klik tiket buat lihat rutenya', chartAria:'Grafik keputusan selesai per hari'
   }
 };
 let lang = (()=>{ try{ const s=localStorage.getItem('wv-lang'); if(s&&LANG[s]) return s; }catch(e){} return ((navigator.language||'en').slice(0,2)==='id')?'id':'en'; })();
@@ -203,9 +205,14 @@ function applyStatic(){
   $('lang').textContent=t('langBtn'); $('lang').setAttribute('aria-label',t('langAria'));
   $('pctlab').textContent=t('pctLab');
   $('foot').textContent=t('foot');
+  $('hint').textContent=t('hint');
+  $('chart').setAttribute('aria-label',t('chartAria'));
+  $('hProg').textContent=t('hProg'); $('hPace').textContent=t('hPace');
+  $('hReady').textContent=t('hReadyNow'); $('hStuck').textContent=t('hStuck');
+  $('hDecided').textContent=t('hDecided'); $('hFog').textContent=t('hFog'); $('hOut').textContent=t('hOut');
 }
 applyStatic();
-$('lang').onclick=()=>{lang=lang==='en'?'id':'en';try{localStorage.setItem('wv-lang',lang)}catch(e){} applyStatic(); renderInfo(); drawGraph();};
+$('lang').onclick=()=>{lang=lang==='en'?'id':'en';try{localStorage.setItem('wv-lang',lang)}catch(e){} applyStatic(); renderLegend(); renderTypes(); renderInfo(); drawGraph();};
 
 $('legend').innerHTML='';
 function renderLegend(){$('legend').innerHTML=Object.keys(STC).map(k=>`<span><i style="background:${STC[k]}"></i>${t(STK[k])}</span>`).join('');}
