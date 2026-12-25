@@ -6,7 +6,7 @@ A live map and progress tracker for [wayfinder](https://github.com/mattpocock/sk
 
 ![Wayfinder visual: a 100-ticket demo map](docs/preview.jpg)
 
-[Bahasa Indonesia](#bahasa-indonesia) · The page's labels are in Indonesian.
+[Bahasa Indonesia](#bahasa-indonesia) · Labels auto-detect your browser language (English or Bahasa Indonesia); the ID/EN button toggles manually.
 
 ## What it is
 
